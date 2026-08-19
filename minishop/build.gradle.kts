@@ -21,14 +21,10 @@ tasks.withType<JavaCompile> {
 }
 
 tasks.named<JavaExec>("run") {
-    // Evita que se vean caracteres corruptos (tildes, ñ) en consolas
-    // que no usan UTF-8 por defecto, como CMD/PowerShell en Windows.
     jvmArgs = listOf("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8")
 }
 
-// Levanta el servidor web de demostración (módulo "front").
-// Uso: ./gradlew runWeb   |   .\gradlew.bat runWeb
-// Para usar otro puerto:  ./gradlew runWeb -Dminishop.port=8081
+
 tasks.register<JavaExec>("runWeb") {
     description = "Levanta el servidor web de demo en http://localhost:8080"
     group = "application"

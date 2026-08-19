@@ -21,7 +21,6 @@ class ShoppingCartTest {
 
     @BeforeEach
     void setUp() {
-        // Arrange (común a todos los tests)
         cart = new ShoppingCart();
         laptop = new Product("P1", "Laptop", new BigDecimal("1000.00"), 5);
         mouse = new Product("P2", "Mouse", new BigDecimal("20.00"), 10);
@@ -73,7 +72,7 @@ class ShoppingCartTest {
         }
 
         @Test
-        @DisplayName("Debe lanzar excepción si la cantidad supera el stock disponible")
+        @DisplayName("Debe lanzar excepcion si la cantidad supera el stock disponible")
         void shouldThrowWhenQuantityExceedsStock() {
             // Arrange
             int quantityGreaterThanStock = laptop.getStock() + 1;
@@ -84,7 +83,7 @@ class ShoppingCartTest {
         }
 
         @Test
-        @DisplayName("Debe lanzar excepción al agregar cantidad negativa o cero")
+        @DisplayName("Debe lanzar excepcion al agregar cantidad negativa o cero")
         void shouldThrowWhenQuantityIsNotPositive() {
             // Arrange & Act & Assert
             assertThrows(IllegalArgumentException.class, () -> cart.addProduct(laptop, 0));
@@ -92,7 +91,7 @@ class ShoppingCartTest {
         }
 
         @Test
-        @DisplayName("Debe lanzar excepción al agregar un producto nulo")
+        @DisplayName("Debe lanzar excepcion al agregar un producto nulo")
         void shouldThrowWhenProductIsNull() {
             // Act & Assert
             assertThrows(IllegalArgumentException.class, () -> cart.addProduct(null, 1));
@@ -133,10 +132,10 @@ class ShoppingCartTest {
     class Discounts {
 
         @Test
-        @DisplayName("Debe aplicar un código de descuento válido y reducir el total")
+        @DisplayName("Debe aplicar un codigo de descuento valido y reducir el total")
         void shouldApplyValidDiscountCode() {
             // Arrange
-            cart.addProduct(laptop, 1); // subtotal = 1000.00
+            cart.addProduct(laptop, 1); 
 
             // Act
             cart.applyDiscountCode("SAVE10");
@@ -147,7 +146,7 @@ class ShoppingCartTest {
         }
 
         @Test
-        @DisplayName("Debe lanzar excepción con un código de descuento inválido")
+        @DisplayName("Debe lanzar excepcion con un codigo de descuento invalido")
         void shouldThrowWithInvalidDiscountCode() {
             // Arrange
             cart.addProduct(laptop, 1);
@@ -170,7 +169,7 @@ class ShoppingCartTest {
         }
 
         @Test
-        @DisplayName("Debe exponer el código de descuento actualmente aplicado")
+        @DisplayName("Debe exponer el codigo de descuento actualmente aplicado")
         void shouldExposeAppliedDiscountCode() {
             // Arrange
             cart.addProduct(mouse, 1);
@@ -218,7 +217,7 @@ class ShoppingCartTest {
         }
 
         @Test
-        @DisplayName("Debe lanzar excepción si se intenta hacer checkout con el carrito vacío")
+        @DisplayName("Debe lanzar excepcion si se intenta hacer checkout con el carrito vacio")
         void shouldThrowWhenCheckoutWithEmptyCart() {
             // Act & Assert
             assertThrows(IllegalStateException.class, () -> cart.checkout());

@@ -39,7 +39,7 @@ class ShoppingCartPerformanceTest {
     }
 
     @Test
-    @DisplayName("Debe calcular el total de un carrito grande de forma rápida y consistente")
+    @DisplayName("Debe calcular el total de un carrito grande de forma rapida y consistente")
     void shouldCalculateTotalForLargeCartQuickly() {
         // Arrange
         ShoppingCart cart = new ShoppingCart();

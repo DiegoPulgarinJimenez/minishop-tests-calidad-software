@@ -11,10 +11,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertTimeout;
 
-/**
- * Pruebas de rendimiento del validador de contraseñas.
- * Se ejecutan por separado con: ./gradlew performanceTest
- */
+
 @Tag("performance")
 @DisplayName("PasswordValidator - Performance")
 class PasswordValidatorPerformanceTest {
@@ -22,7 +19,7 @@ class PasswordValidatorPerformanceTest {
     private static final int TOTAL_PASSWORDS = 100_000;
 
     @Test
-    @DisplayName("Debe validar 100,000 contraseñas en menos de 1 segundo")
+    @DisplayName("Debe validar 100,000 contrasenas en menos de 1 segundo")
     void shouldValidateManyPasswordsQuickly() {
         // Arrange
         PasswordValidator validator = new PasswordValidator();
@@ -50,14 +47,13 @@ class PasswordValidatorPerformanceTest {
 
         // Assert / Reporte
         System.out.printf(
-                "[Performance] %d contraseñas validadas en %d ms (%d válidas). Promedio: %.4f ms/contraseña%n",
+                "[Performance] %d contrasenas validadas en %d ms (%d válidas). Promedio: %.4f ms/contrasena%n",
                 TOTAL_PASSWORDS, elapsedMs, validCount, elapsedMs / (double) TOTAL_PASSWORDS);
     }
 
     private List<String> generatePasswords(int amount) {
         List<String> passwords = new ArrayList<>(amount);
         for (int i = 0; i < amount; i++) {
-            // Alterna entre contraseñas válidas e inválidas para simular tráfico real
             if (i % 2 == 0) {
                 passwords.add("Valida#" + i);
             } else {

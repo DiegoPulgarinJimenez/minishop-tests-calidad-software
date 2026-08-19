@@ -18,136 +18,111 @@ class PasswordValidatorTest {
 
     @BeforeEach
     void setUp() {
-        // Arrange (común a todos los tests de esta clase)
         validator = new PasswordValidator();
     }
 
     @Nested
-    @DisplayName("Contraseñas válidas")
+    @DisplayName("Contrasenas validas")
     class ValidPasswords {
 
         @Test
-        @DisplayName("Debe aceptar una contraseña que cumple todas las reglas")
+        @DisplayName("Debe aceptar una contrasena que cumple todas las reglas")
         void shouldAcceptPasswordMeetingAllRules() {
-            // Arrange
             String password = "Segura#123";
 
-            // Act
             boolean result = validator.isValid(password);
 
-            // Assert
             assertTrue(result);
         }
 
-        @ParameterizedTest(name = "\"{0}\" debe ser válida")
+        @ParameterizedTest(name = "\"{0}\" debe ser valida")
         @ValueSource(strings = {
                 "Abcdefg1!",
                 "MiClave#2024",
                 "Test1234$",
                 "Str0ng&Pass"
         })
-        @DisplayName("Debe aceptar varias contraseñas que cumplen las reglas")
+        @DisplayName("Debe aceptar varias contrasenas que cumplen las reglas")
         void shouldAcceptMultipleValidPasswords(String password) {
-            // Act
             boolean result = validator.isValid(password);
 
-            // Assert
-            assertTrue(result, "Se esperaba que \"" + password + "\" fuera válida");
+            assertTrue(result, "Se esperaba que \"" + password + "\" fuera valida");
         }
 
         @Test
-        @DisplayName("Debe aceptar una contraseña sin minúsculas (esa regla no está definida)")
+        @DisplayName("Debe aceptar una contrasena sin minusculas (esa regla no esta definida)")
         void shouldAcceptPasswordWithoutLowercase() {
-            // Arrange: el validador exige mayúscula + dígito + especial + longitud,
-            // pero NO exige minúscula. "SINMINUSCULAS1!" cumple las 4 reglas reales.
             String password = "SINMINUSCULAS1!";
 
-            // Act
             boolean result = validator.isValid(password);
 
-            // Assert
             assertTrue(result);
         }
     }
 
     @Nested
-    @DisplayName("Contraseñas inválidas")
+    @DisplayName("Contrasenas invalidas")
     class InvalidPasswords {
 
         @Test
-        @DisplayName("Debe rechazar una contraseña demasiado corta")
+        @DisplayName("Debe rechazar una contrasena demasiado corta")
         void shouldRejectPasswordTooShort() {
-            // Arrange
             String password = "Ab1!";
 
-            // Act
             boolean result = validator.isValid(password);
 
-            // Assert
             assertFalse(result);
         }
 
         @Test
-        @DisplayName("Debe rechazar una contraseña sin mayúsculas")
+        @DisplayName("Debe rechazar una contrasena sin mayusculas")
         void shouldRejectPasswordWithoutUppercase() {
-            // Arrange
             String password = "sinmayuscula1!";
 
-            // Act
             boolean result = validator.isValid(password);
 
-            // Assert
             assertFalse(result);
         }
 
         @Test
-        @DisplayName("Debe rechazar una contraseña sin dígitos")
+        @DisplayName("Debe rechazar una contrasena sin digitos")
         void shouldRejectPasswordWithoutDigit() {
-            // Arrange
             String password = "SinDigitos!";
 
-            // Act
             boolean result = validator.isValid(password);
 
-            // Assert
             assertFalse(result);
         }
 
         @Test
-        @DisplayName("Debe rechazar una contraseña sin carácter especial")
+        @DisplayName("Debe rechazar una contrasena sin caracter especial")
         void shouldRejectPasswordWithoutSpecialChar() {
-            // Arrange
             String password = "SinEspecial123";
 
-            // Act
             boolean result = validator.isValid(password);
 
-            // Assert
             assertFalse(result);
         }
 
         @Test
-        @DisplayName("Debe rechazar una contraseña con espacios")
+        @DisplayName("Debe rechazar una contrasena con espacios")
         void shouldRejectPasswordWithWhitespace() {
-            // Arrange
             String password = "Clave Con Espacio1!";
 
-            // Act
+
             boolean result = validator.isValid(password);
 
-            // Assert
+
             assertFalse(result);
         }
 
         @ParameterizedTest
         @NullSource
         @ValueSource(strings = {"", "short1!", "todaminusculas1!", "12345678!"})
-        @DisplayName("Debe rechazar null, vacío y otros casos límite")
+        @DisplayName("Debe rechazar null, vacio y otros casos limite")
         void shouldRejectNullAndEdgeCases(String password) {
-            // Act
             boolean result = validator.isValid(password);
 
-            // Assert
             assertFalse(result);
         }
     }
