@@ -21,6 +21,7 @@ class ShoppingCartTest {
 
     @BeforeEach
     void setUp() {
+        // Arrange (común a todos los tests)
         cart = new ShoppingCart();
         laptop = new Product("P1", "Laptop", new BigDecimal("1000.00"), 5);
         mouse = new Product("P2", "Mouse", new BigDecimal("20.00"), 10);
@@ -135,7 +136,7 @@ class ShoppingCartTest {
         @DisplayName("Debe aplicar un codigo de descuento valido y reducir el total")
         void shouldApplyValidDiscountCode() {
             // Arrange
-            cart.addProduct(laptop, 1); 
+            cart.addProduct(laptop, 1); // subtotal = 1000.00
 
             // Act
             cart.applyDiscountCode("SAVE10");

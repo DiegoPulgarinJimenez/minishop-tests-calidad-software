@@ -27,7 +27,7 @@ patrón **AAA (Arrange, Act, Assert)**, y pruebas de **performance** separadas.
 
 ## Comandos principales
 
-**Windows (PowerShell o CMD), parado dentro de la carpeta `minishop`:**
+**Windows (PowerShell o CMD), parado en la raíz del proyecto:**
 ```powershell
 # Levantar la interfaz web (recomendado para la exposición)
 .\gradlew.bat runWeb
@@ -106,18 +106,24 @@ Después de correr los tests, abre el reporte HTML en tu navegador:
 ## Estructura del proyecto
 
 ```
-minishop/
+.
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── src
-    ├── main/java/com/minishop
-    │   ├── auth/
-    │   │   └── PasswordValidator.java
-    │   └── cart/
-    │       ├── Product.java
-    │       ├── CartItem.java
-    │       ├── ShoppingCart.java
-    │       └── InsufficientStockException.java
+    ├── main
+    │   ├── java/com/minishop
+    │   │   ├── Main.java
+    │   │   ├── auth/
+    │   │   │   └── PasswordValidator.java
+    │   │   ├── cart/
+    │   │   │   ├── Product.java
+    │   │   │   ├── CartItem.java
+    │   │   │   ├── ShoppingCart.java
+    │   │   │   └── InsufficientStockException.java
+    │   │   └── web/
+    │   │       └── WebApp.java
+    │   └── resources/static
+    │       └── index.html
     └── test/java/com/minishop
         ├── auth/
         │   └── PasswordValidatorTest.java

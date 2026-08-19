@@ -18,6 +18,7 @@ class PasswordValidatorTest {
 
     @BeforeEach
     void setUp() {
+        // Arrange (común a todos los tests de esta clase)
         validator = new PasswordValidator();
     }
 
@@ -28,10 +29,13 @@ class PasswordValidatorTest {
         @Test
         @DisplayName("Debe aceptar una contrasena que cumple todas las reglas")
         void shouldAcceptPasswordMeetingAllRules() {
+            // Arrange
             String password = "Segura#123";
 
+            // Act
             boolean result = validator.isValid(password);
 
+            // Assert
             assertTrue(result);
         }
 
@@ -44,18 +48,24 @@ class PasswordValidatorTest {
         })
         @DisplayName("Debe aceptar varias contrasenas que cumplen las reglas")
         void shouldAcceptMultipleValidPasswords(String password) {
+            // Act
             boolean result = validator.isValid(password);
 
+            // Assert
             assertTrue(result, "Se esperaba que \"" + password + "\" fuera valida");
         }
 
         @Test
         @DisplayName("Debe aceptar una contrasena sin minusculas (esa regla no esta definida)")
         void shouldAcceptPasswordWithoutLowercase() {
+            // Arrange: el validador exige mayuscula + digito + especial + longitud,
+            // pero NO exige minuscula. "SINMINUSCULAS1!" cumple las 4 reglas reales.
             String password = "SINMINUSCULAS1!";
 
+            // Act
             boolean result = validator.isValid(password);
 
+            // Assert
             assertTrue(result);
         }
     }
@@ -67,52 +77,65 @@ class PasswordValidatorTest {
         @Test
         @DisplayName("Debe rechazar una contrasena demasiado corta")
         void shouldRejectPasswordTooShort() {
+            // Arrange
             String password = "Ab1!";
 
+            // Act
             boolean result = validator.isValid(password);
 
+            // Assert
             assertFalse(result);
         }
 
         @Test
         @DisplayName("Debe rechazar una contrasena sin mayusculas")
         void shouldRejectPasswordWithoutUppercase() {
+            // Arrange
             String password = "sinmayuscula1!";
 
+            // Act
             boolean result = validator.isValid(password);
 
+            // Assert
             assertFalse(result);
         }
 
         @Test
         @DisplayName("Debe rechazar una contrasena sin digitos")
         void shouldRejectPasswordWithoutDigit() {
+            // Arrange
             String password = "SinDigitos!";
 
+            // Act
             boolean result = validator.isValid(password);
 
+            // Assert
             assertFalse(result);
         }
 
         @Test
         @DisplayName("Debe rechazar una contrasena sin caracter especial")
         void shouldRejectPasswordWithoutSpecialChar() {
+            // Arrange
             String password = "SinEspecial123";
 
+            // Act
             boolean result = validator.isValid(password);
 
+            // Assert
             assertFalse(result);
         }
 
         @Test
         @DisplayName("Debe rechazar una contrasena con espacios")
         void shouldRejectPasswordWithWhitespace() {
+            // Arrange
             String password = "Clave Con Espacio1!";
 
-
+            // Act
             boolean result = validator.isValid(password);
 
-
+            // Assert
             assertFalse(result);
         }
 
@@ -121,8 +144,10 @@ class PasswordValidatorTest {
         @ValueSource(strings = {"", "short1!", "todaminusculas1!", "12345678!"})
         @DisplayName("Debe rechazar null, vacio y otros casos limite")
         void shouldRejectNullAndEdgeCases(String password) {
+            // Act
             boolean result = validator.isValid(password);
 
+            // Assert
             assertFalse(result);
         }
     }

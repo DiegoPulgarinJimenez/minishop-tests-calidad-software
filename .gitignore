@@ -1,17 +1,13 @@
-# IDE
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
 .idea/
 *.iml
-
-# Java
+out/
+.DS_Store
 *.class
-bin/
-.classpath
-.project
-.factorypath
-
-# Editor / SO
 .vscode/
 .settings/
 *.log
 .env
-.DS_Store
