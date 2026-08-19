@@ -1,0 +1,17 @@
+# IDE
+.idea/
+*.iml
+
+# Java
+*.class
+bin/
+.classpath
+.project
+.factorypath
+
+# Editor / SO
+.vscode/
+.settings/
+*.log
+.env
+.DS_Store

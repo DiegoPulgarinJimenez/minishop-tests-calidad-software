@@ -6,3 +6,8 @@ build/
 *.iml
 out/
 .DS_Store
+*.class
+.vscode/
+.settings/
+*.log
+.env
